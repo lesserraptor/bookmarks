@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmark Share options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="options">
+    <h1>Bookmark Share options</h1>
+    <p class="intro">Bookmarks are saved as JSON files in your GitHub repository. Saving requires access to the GitHub API for the repository settings below.</p>
+    <form id="settings-form" novalidate>
+      <div class="field">
+        <label for="owner">Owner</label>
+        <input id="owner" name="owner" type="text" autocomplete="off" spellcheck="false" placeholder="lesserraptor">
+        <p id="owner-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="repo">Repository</label>
+        <input id="repo" name="repo" type="text" autocomplete="off" spellcheck="false" placeholder="bookmarks">
+        <p id="repo-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="branch">Branch</label>
+        <input id="branch" name="branch" type="text" autocomplete="off" spellcheck="false" placeholder="main">
+        <p id="branch-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="token">Token</label>
+        <input id="token" name="token" type="password" autocomplete="off" spellcheck="false">
+        <p id="token-state" class="hint"></p>
+        <p id="token-error" class="field-error" hidden></p>
+      </div>
+      <p class="hint warning">Settings, including your token, are stored in this browser's extension storage (storage.local), which is not encrypted. Anyone with access to this browser profile can read them.</p>
+      <div class="actions">
+        <button id="save" type="submit">Save / Grant API access</button>
+        <button id="clear" type="button" class="secondary">Clear settings</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <p id="permission" class="permission"></p>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

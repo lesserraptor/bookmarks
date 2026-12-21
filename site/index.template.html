@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}">
+    <link rel="alternate" type="application/atom+xml" title="Atom feed" href="./feed.xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>{{TITLE}}</h1>
+      <p>{{DESCRIPTION}}</p>
+    </header>
+    <noscript>
+      <p>JavaScript is disabled. All bookmarks are listed below, but search, tag filtering, and sorting are unavailable.</p>
+    </noscript>
+    <main>
+      <section class="controls" aria-label="Bookmark filters">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Search bookmarks">
+        <label for="tag-filter">Tag</label>
+        <select id="tag-filter"><option value="">All tags</option>{{TAG_OPTIONS}}</select>
+        <label for="sort">Sort</label>
+        <select id="sort"><option value="newest" selected>Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A-Z</option></select>
+      </section>
+      <p id="result-count">{{COUNT}}</p>
+      <p id="empty-state"{{EMPTY_STATE_HIDDEN}}>No bookmarks yet.</p>
+      <div id="bookmark-list">{{BOOKMARKS}}</div>
+    </main>
+    <footer>
+      <p>Curated by {{AUTHOR}}.</p>
+    </footer>
+  </body>
+</html>

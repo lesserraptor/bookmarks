@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bookmark Share</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <h1>Bookmark Share</h1>
+
+    <section id="setup-panel" class="panel" hidden>
+      <p id="setup-message" class="message"></p>
+      <button id="open-options" type="button">Open options</button>
+    </section>
+
+    <section id="unsupported-panel" class="panel" hidden>
+      <p id="unsupported-message" class="message"></p>
+    </section>
+
+    <form id="bookmark-form" hidden novalidate>
+      <div class="field">
+        <label for="url">URL</label>
+        <input id="url" type="text" readonly>
+        <p class="hint warning">This bookmark will be public on GitHub and your published page.</p>
+      </div>
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" type="text" maxlength="300" autocomplete="off">
+        <p id="title-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="note">Note</label>
+        <textarea id="note" rows="3" maxlength="2000"></textarea>
+        <p id="note-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="tags">Tags (comma-separated)</label>
+        <input id="tags" type="text" autocomplete="off" placeholder="reading, tools">
+        <p id="tags-error" class="field-error" hidden></p>
+      </div>
+      <button id="save" type="submit">Save bookmark</button>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

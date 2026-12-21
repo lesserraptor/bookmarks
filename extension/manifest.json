@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Share",
+  "description": "Save the current page's URL, title, note, and tags as a public bookmark in your GitHub repository via the GitHub API.",
+  "version": "0.1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bookmark-share@lesserraptor.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "browsingActivity",
+          "websiteContent",
+          "bookmarksInfo",
+          "authenticationInfo"
+        ]
+      }
+    }
+  },
+  "permissions": ["activeTab", "storage"],
+  "optional_host_permissions": ["https://api.github.com/*"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Bookmark Share",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}
