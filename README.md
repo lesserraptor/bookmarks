@@ -22,7 +22,7 @@ No server, no cron, no secrets in the repository, and no committed build output.
 ├── .gitignore                    # ignores _site/, dist/, node_modules/, *.zip, *.xpi
 ├── extension/
 │   ├── manifest.json             # Firefox MV3 manifest (Gecko ID, permissions)
-│   ├── lib/                      # schema.js (validation rules), github.js (Contents API client)
+│   ├── lib/                      # schema.js (validation rules), github.js (Contents API client), settings.js (storage wrapper)
 │   ├── popup/                    # popup.html, popup.js, popup.css
 │   ├── options/                  # options.html, options.js, options.css
 │   └── icons/                    # toolbar icons (16–128 px)
@@ -110,9 +110,12 @@ Copy the token once and paste it into the extension's Options page. Never commit
 
 ## Extension install and use
 
-The extension is not prebuilt; load it from source. It targets Firefox 140+ (`extension/manifest.json`).
+Requirements (`extension/manifest.json`):
 
-### Temporary load (development)
+- **Desktop Firefox 140+** (`browser_specific_settings.gecko.strict_min_version`).
+- **Firefox for Android 142+** (`browser_specific_settings.gecko_android.strict_min_version`). The Android minimum is set separately; the desktop minimum is unaffected. The extension has no background script, so its MV3 code runs on Android as-is.
+
+### Temporary load on desktop (development)
 
 1. Open `about:debugging#/runtime/this-firefox` in Firefox.
 2. Click **Load Temporary Add-on…** and select `extension/manifest.json`.
@@ -132,15 +135,44 @@ Notes:
 - Each save generates a new UUID, so an existing bookmark is never overwritten.
 - A temporary add-on is removed when Firefox restarts; repeat the load step after a restart.
 
-### Permanent install (optional)
+### Install on Android
 
-Firefox release builds only run signed extensions. To install permanently:
+Firefox for Android only runs signed extensions, so install a signed build — either from AMO or as a self-distributed `.xpi`.
 
-1. Zip the contents of `extension/` as an `.xpi` and sign it through the [addons.mozilla.org developer hub](https://addons.mozilla.org/developers/) as **unlisted** ("On your own" / self-distributed).
-2. Install the signed `.xpi`.
-3. Keep the Gecko ID `bookmark-share@lesserraptor.github.io` stable and bump the `version` in `extension/manifest.json` for each signed update.
+**Listed on AMO (easiest, auto-updates):** install from [addons.mozilla.org/android](https://addons.mozilla.org/android), or in Firefox open the menu → **Add-ons/Extensions** and add Bookmark Share from there.
 
-Data collected, matching the manifest's `data_collection_permissions`: the active tab's URL and title (browsing activity, website content), the bookmark records you create (bookmark info), and your GitHub token (authentication info). The extension sends the bookmark fields and token only to `https://api.github.com/*` when you click **Save bookmark**, and stores settings and token in `storage.local`. Nothing is sent anywhere else.
+**Personal/permanent install via AMO "On your own" (unlisted, self-distributed):** works on desktop and Android.
+
+1. Package the extension. `manifest.json` must sit at the ZIP root — archive the contents of `extension/`, not the `extension/` folder itself. From the repository root:
+
+   ```sh
+   mkdir -p dist
+   (cd extension && zip -r ../dist/bookmark-share-0.1.0.zip manifest.json lib popup options icons)
+   ```
+
+   `dist/bookmark-share-0.1.0.zip` is the packaged artifact (ignored by git via `dist/` and `*.zip` in `.gitignore`) and can be uploaded to AMO directly.
+2. In the [addons.mozilla.org developer hub](https://addons.mozilla.org/developers/), submit a new add-on and choose **On your own** (self-distributed / unlisted). Upload the ZIP and download the signed `.xpi` AMO returns.
+3. Install the signed `.xpi`:
+   - **Desktop:** open the `.xpi` link in Firefox and approve the install.
+   - **Android:** copy the `.xpi` to the phone, then in Firefox open **Settings → About Firefox → tap the Firefox logo 5× → Settings → Install Extension from File**, select the `.xpi`, and tap **Add**. A desktop web page's automatic install prompt (`application/x-xpinstall`) does not work on Firefox for Android; use the file picker above.
+   - Updating an unlisted add-on means downloading the newly signed `.xpi` and re-installing it.
+4. Keep the Gecko ID `bookmark-share@lesserraptor.github.io` stable and bump the `version` in `extension/manifest.json` for each signed update.
+
+**Temporary testing on Android (development):** enable USB debugging on the phone and **Remote debugging via USB** in Firefox for Android, then with [web-ext](https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/) ≥7.12.0 and the phone connected over ADB:
+
+```sh
+web-ext run -t firefox-android --adb-device <serial> --firefox-apk org.mozilla.firefox
+```
+
+The temporary add-on disappears when Firefox restarts.
+
+**AMO notes:**
+
+- A privacy policy is required because the extension sends bookmark data and a token to GitHub.
+- AMO reviews the `data_collection_permissions` declaration; keep it accurate (below).
+- Bump `version` in `extension/manifest.json` for every submitted update.
+
+Data collected, matching `data_collection_permissions.required` in `extension/manifest.json`: `browsingActivity` and `websiteContent` (the active tab's URL and title, and the title, note, and tags you enter in the popup) and `authenticationInfo` (your GitHub PAT). At your request — when you click **Save bookmark** — the extension sends the bookmark fields and token only to `https://api.github.com/*`, and stores settings and token in `storage.local`. Nothing else is collected or sent anywhere.
 
 ## Operations and limits
 

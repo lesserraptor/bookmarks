@@ -8,7 +8,7 @@
 
 body {
   margin: 0;
-  width: 360px;
+  width: min(360px, 100vw);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 13px;
   line-height: 1.4;
