@@ -174,9 +174,17 @@ The temporary add-on disappears when Firefox restarts.
 
 Data collected, matching `data_collection_permissions.required` in `extension/manifest.json`: `browsingActivity` and `websiteContent` (the active tab's URL and title, and the title, note, and tags you enter in the popup) and `authenticationInfo` (your GitHub PAT). At your request — when you click **Save bookmark** — the extension sends the bookmark fields and token only to `https://api.github.com/*`, and stores settings and token in `storage.local`. Nothing else is collected or sent anywhere.
 
+## Android share sheet with HTTP Shortcuts
+
+To save links from other Android apps through the system **Share** sheet rather
+than the Firefox toolbar popup, set up an HTTP Shortcuts shortcut that makes the
+same GitHub Contents API request as the extension. Full setup instructions and
+the before-execution script are in [`android-share/README.md`](android-share/README.md)
+and [`android-share/before-execution.js`](android-share/before-execution.js).
+
 ## Operations and limits
 
-- **Token rotation:** rotate the PAT before it expires, then update it in the extension's Options page.
+- **Token rotation:** rotate the PAT before it expires, then update it in the extension's Options page and in the HTTP Shortcuts `github_token` global variable.
 - **Backup:** mirror the repository with `git clone --mirror https://github.com/lesserraptor/bookmarks.git bookmark-backup.git`.
 - **URL stability:** do not rename the repository; it changes the Pages and feed URLs.
 - **Public by design:** all bookmark data and git history are permanently public. Deleted bookmarks remain in history, clones, caches, and readers.
@@ -184,11 +192,12 @@ Data collected, matching `data_collection_permissions.required` in `extension/ma
 - **Eventual updates:** a change appears only after the Action run, the Pages deploy, CDN cache refresh, and your reader's next poll.
 - **Free plan limit:** on GitHub Free, the Pages site must be public.
 - **Token blast radius:** the extension's PAT can add, modify, and delete repository files and assets, but it cannot modify workflows (no Workflows permission).
+- **HTTP Shortcuts token storage:** the Android shortcut stores its PAT in HTTP Shortcuts' app storage. Enable **Treat value as secret** and **Exclude stored value from exports** on the `github_token` variable, and revoke the token if the phone is lost.
 
 ## Privacy and security
 
 - Everything in this repository — bookmark records, edit history, and deleted files — is public.
-- The extension stores your settings and PAT in Firefox's extension storage (`storage.local`), which is not encrypted. Anyone with access to your Firefox profile can read them.
+- The extension stores your settings and PAT in Firefox's extension storage (`storage.local`), which is not encrypted. Anyone with access to your Firefox profile can read them. The HTTP Shortcuts setup similarly stores the PAT in the app's local storage; use the secret/exclude-from-exports options and revoke the token if the device is compromised.
 - Scope the token to this single repository with the minimum permissions above, set a short expiry, and rotate it.
 - If the token is exposed, revoke it in GitHub settings right away and create a new one.
 - Do not bookmark private or sensitive URLs; they will be public and copied by feed readers and mirrors.
