@@ -33,6 +33,7 @@ No server, no cron, no secrets in the repository, and no committed build output.
 ├── site/
 │   ├── config.json               # title, description, author for page and feed
 │   ├── index.template.html       # page template
+│   ├── favicon.ico               # site favicon linked from the page head
 │   ├── app.js                    # search, tag filter, sort
 │   └── styles.css
 ├── test/                         # node:test suite, helpers, fixtures
@@ -84,7 +85,7 @@ Build into `_site/`:
 node scripts/build.mjs --base-url https://lesserraptor.github.io/bookmarks --out _site
 ```
 
-`--base-url` is required; `--data <dir>` defaults to `data/`, `--out <dir>` defaults to `_site/`. The build writes `index.html`, `feed.xml`, `app.js`, and `styles.css` into the output directory (clearing it first). `_site/` is listed in `.gitignore` and never committed. The workflow passes the Pages base URL from `actions/configure-pages` to `--base-url`, so the deployed page and feed link back to https://lesserraptor.github.io/bookmarks/.
+`--base-url` is required; `--data <dir>` defaults to `data/`, `--out <dir>` defaults to `_site/`. The build writes `index.html`, `feed.xml`, `app.js`, `styles.css`, and `favicon.ico` into the output directory (clearing it first). `_site/` is listed in `.gitignore` and never committed. The workflow passes the Pages base URL from `actions/configure-pages` to `--base-url`, so the deployed page and feed link back to https://lesserraptor.github.io/bookmarks/.
 
 ## GitHub setup
 

@@ -127,6 +127,7 @@ async function main() {
   let feedXml;
   let appBytes;
   let stylesBytes;
+  let faviconBytes;
   try {
     assertSafeOutDir(options.outDir);
     const config = JSON.parse(await readFile(path.join(ROOT, 'site', 'config.json'), 'utf8'));
@@ -134,6 +135,7 @@ async function main() {
     feedXml = generateFeed(data.records, { baseUrl, config });
     appBytes = await readFile(path.join(ROOT, 'site', 'app.js'));
     stylesBytes = await readFile(path.join(ROOT, 'site', 'styles.css'));
+    faviconBytes = await readFile(path.join(ROOT, 'site', 'favicon.ico'));
   } catch (error) {
     console.error(`Failed to prepare build output: ${error.message}`);
     process.exitCode = 1;
@@ -148,6 +150,7 @@ async function main() {
       writeFile(path.join(options.outDir, 'feed.xml'), feedXml, 'utf8'),
       writeFile(path.join(options.outDir, 'app.js'), appBytes),
       writeFile(path.join(options.outDir, 'styles.css'), stylesBytes),
+      writeFile(path.join(options.outDir, 'favicon.ico'), faviconBytes),
     ]);
   } catch (error) {
     console.error(`Failed to write build output: ${error.message}`);

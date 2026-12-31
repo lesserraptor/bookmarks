@@ -166,6 +166,10 @@ test('scripts/build.mjs cleans output, emits page/feed, and copies site assets',
   const copiedStyles = await readFile(path.join(outDir, 'styles.css'));
   const sourceStyles = await readFile(path.join(ROOT, 'site', 'styles.css'));
   assert.deepEqual(copiedStyles, sourceStyles);
+  const copiedFavicon = await readFile(path.join(outDir, 'favicon.ico'));
+  const sourceFavicon = await readFile(path.join(ROOT, 'site', 'favicon.ico'));
+  assert.deepEqual(copiedFavicon, sourceFavicon);
+  assert.ok(copiedFavicon.length > 0);
 });
 
 test('scripts/build.mjs builds an empty site when the data directory is missing', async (t) => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 
 import { renderPage } from '../scripts/lib/page.js';
 import { escapeHtml } from '../scripts/lib/html.js';
@@ -37,6 +37,7 @@ test('renderPage emits the locked-down CSP, relative assets, feed link, and nosc
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/i);
   assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy" content="${CSP}">`));
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css">/);
+  assert.match(html, /<link rel="icon" href="\.\/favicon\.ico">/);
   assert.match(html, /<script type="module" src="\.\/app\.js"><\/script>/);
   assert.match(html, /<link[^>]*rel="alternate"[^>]*href="\.\/feed\.xml"[^>]*>/);
   assert.match(html, /<noscript>[\s\S]*<\/noscript>/);
@@ -148,6 +149,7 @@ test('site template, config, and stylesheet satisfy the static shell contract', 
     assert.ok(template.includes(placeholder), `template missing ${placeholder}`);
   }
   assert.match(template, /href="\.\/styles\.css"/);
+  assert.match(template, /<link rel="icon" href="\.\/favicon\.ico">/);
   assert.match(template, /src="\.\/app\.js"/);
   assert.match(template, /href="\.\/feed\.xml"/);
   assert.match(template, /<noscript>/);
@@ -166,4 +168,8 @@ test('site template, config, and stylesheet satisfy the static shell contract', 
   const css = await readFile(new URL('../site/styles.css', import.meta.url), 'utf8');
   assert.ok(css.trim().length > 0);
   assert.match(css, /\[hidden\]/);
+
+  const faviconStats = await stat(new URL('../site/favicon.ico', import.meta.url));
+  assert.ok(faviconStats.isFile());
+  assert.ok(faviconStats.size > 0);
 });
